@@ -3,7 +3,6 @@
 import {LIMITES} from '../configuracao.js';
 import {maximoDeCartelas} from '../sorteio.js';
 import {$, milhar} from '../utilitarios.js';
-import {imagemEscolhida} from './imagem.js';
 
 /** Deixa só os caracteres que a fonte do PDF consegue escrever. */
 const limparTexto = t => t.trim().replace(/[–—]/g, '-').replace(/[“”]/g, '"').replace(/[‘’]/g, "'").replace(/[^\x20-\x7e\xa1-\xff]/g, '');
@@ -19,8 +18,7 @@ export const lerVisual = () => ({
   titulo: limparTexto($('titulo').value),
   rodape: limparTexto($('rodape').value),
   cor: $('cor').value,
-  icone: $('icone').value,
-  imagem: imagemEscolhida()
+  icone: $('icone').value
 });
 
 export const dentroDoLimite = (valor, {min, max}) => Number.isInteger(valor) && valor >= min && valor <= max;

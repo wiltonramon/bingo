@@ -10,6 +10,3 @@ export const retangulo = (x, y, larg, alt, cor) => ({forma: 'retangulo', x, y, l
 export const poligono = (pontos, cor = PRETO) => ({forma: 'poligono', pontos, cor});
 export const circulo = (x, y, raio, traco, cor) => ({forma: 'circulo', x, y, raio, traco, cor});
 export const linha = (x1, y1, x2, y2, traco) => ({forma: 'linha', x1, y1, x2, y2, traco});
-
-/** dados = {url, largura, altura}: JPEG em data URL e seu tamanho em pixels. */
-export const imagem = (x, y, larg, alt, dados) => ({forma: 'imagem', x, y, larg, alt, dados});

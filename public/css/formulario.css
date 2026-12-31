@@ -149,25 +149,3 @@ select:disabled {
 #msg.erro {
   color: #a30d20;
 }
-
-/* Imagem da casa do meio */
-#campoImagem {
-  margin-top: 12px;
-}
-
-#arquivoImagem {
-  width: 100%;
-  padding: 8px;
-}
-
-#arquivoImagem::file-selector-button {
-  font: inherit;
-  font-weight: 650;
-  min-height: 36px;
-  margin-right: 12px;
-  border: 1.5px solid var(--ink);
-  border-radius: 6px;
-  background: #fff;
-  color: var(--ink);
-  cursor: pointer;
-}

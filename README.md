@@ -8,7 +8,7 @@ Tudo roda no navegador: nenhuma biblioteca e nenhum envio de dados.
 - Total de números de 25 a 999 e até 10.000 cartelas por vez, sem repetição.
 - Colunas em ordem crescente, por faixa (B 1–15, I 16–30...) ou livres.
 - Equilíbrio da frequência dos números no conjunto.
-- Casa do meio livre, com o desenho do índio por padrão, outro desenho pronto ou uma imagem sua (SVG, PNG, JPG ou WebP).
+- Casa do meio livre, com o desenho do índio por padrão ou outro desenho da lista.
 - Título, rodapé e cor do cabeçalho.
 
 ## Estrutura
@@ -37,7 +37,6 @@ public/                  o que é publicado
       pdf.js             arquivo PDF
     tela/
       campos.js          leitura e validação do formulário
-      imagem.js          imagem escolhida pela pessoa
       resumos.js         textos de apoio
 testes/                  testes automáticos
 wrangler.jsonc           configuração do Cloudflare Workers

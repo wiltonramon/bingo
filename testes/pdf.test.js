@@ -7,12 +7,11 @@ import {montarPDF} from '../public/js/saida/pdf.js';
 import {gerarLote} from '../public/js/sorteio.js';
 
 const REGRAS = {total: 75, qtd: 6, modo: 'faixa', meioLivre: true, equilibrar: true};
-const imagem = {url: 'data:image/jpeg;base64,/9j/2Q==', largura: 30, altura: 40};
 
 for (const icone of Object.keys(ICONES)) {
   test(`o índice do PDF aponta para cada objeto: ${icone}`, async () => {
     const {cartelas} = gerarLote(REGRAS);
-    const pdf = montarPDF(cartelas, REGRAS, {titulo: 'Olá (1)', rodape: '', cor: '#b5172b', icone, imagem});
+    const pdf = montarPDF(cartelas, REGRAS, {titulo: 'Olá (1)', rodape: '', cor: '#b5172b', icone});
     const s = Buffer.from(await pdf.arrayBuffer()).toString('latin1');
     const inicio = Number(s.match(/startxref\n(\d+)/)[1]);
     const posicoes = [...s.slice(inicio).matchAll(/^(\d{10}) 00000 n/gm)].map(m => Number(m[1]));
@@ -25,18 +24,19 @@ for (const icone of Object.keys(ICONES)) {
 test('a lista do formulário tem exatamente os desenhos disponíveis', () => {
   const html = readFileSync(new URL('../public/index.html', import.meta.url), 'utf8');
   const opcoes = [...html.match(/<select id="icone">[^]*?<\/select>/)[0].matchAll(/value="(\w+)"/g)].map(m => m[1]);
+  assert.ok(!opcoes.includes('imagem'));
   assert.deepEqual(opcoes.sort(), Object.keys(ICONES).sort());
 });
 
 test('os desenhos prontos cabem na casa do meio', () => {
-  for (const [nome, desenhar] of Object.entries(ICONES)) for (const f of desenhar(0, 0, imagem))
+  for (const [nome, desenhar] of Object.entries(ICONES)) for (const f of desenhar(0, 0))
     for (const [x, y] of f.pontos ?? []) assert.ok(Math.abs(x) <= 24 && Math.abs(y) <= 24, `${nome}: ${x}, ${y}`);
 });
 
 test('o índio é o padrão e aparece em vetor apenas com a casa livre', async () => {
   const html = readFileSync(new URL('../public/index.html', import.meta.url), 'utf8');
   assert.match(html, /<option value="indio" selected>/);
-  const visual = {titulo: '', rodape: '', cor: '#000000', icone: 'indio', imagem};
+  const visual = {titulo: '', rodape: '', cor: '#000000', icone: 'indio'};
   for (const meioLivre of [true, false]) {
     const regras = {...REGRAS, meioLivre};
     const {cartelas} = gerarLote(regras);

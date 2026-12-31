@@ -6,7 +6,6 @@ import {montarPDF} from './saida/pdf.js';
 import {montarPrevia} from './saida/svg.js';
 import {gerarLote} from './sorteio.js';
 import {dentroDoLimite, lerRegras, lerVisual, textoDoLimite, validar} from './tela/campos.js';
-import {atualizarCampoImagem, ligarCampoImagem} from './tela/imagem.js';
 import {porLetra, resumoFolhas, resumoFrequencia} from './tela/resumos.js';
 import {$} from './utilitarios.js';
 
@@ -27,7 +26,6 @@ function mostrarPrevia() {
   $('ant').disabled = folhaAtual <= 0;
   $('prox').disabled = folhaAtual >= ultima;
   $('folha').innerHTML = montarPrevia(lote.cartelas, folhaAtual, lerRegras(), visual);
-  atualizarCampoImagem(!$('icone').disabled && visual.icone === 'imagem');
 }
 
 /** Valida os campos, sorteia tudo outra vez e atualiza a tela. */
@@ -88,7 +86,6 @@ function iniciar() {
   ligar(['total', 'qtd'], 'input', sortearDepois);
   ligar(['faixa', 'livre', 'meio', 'equil'], 'change', sortearTudo);
   ligar(['titulo', 'rodape', 'cor', 'icone'], 'input', mostrarPrevia);
-  ligarCampoImagem(mostrarPrevia);
   ligar(['novo'], 'click', sortearTudo);
   ligar(['abrir'], 'click', abrirPDF);
   ligar(['ant'], 'click', () => mudarFolha(-1));

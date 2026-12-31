@@ -27,8 +27,7 @@ const PDF = {
   retangulo: f => `${preencher(f.cor)} ${pts(f.x, inverter(f.y + f.alt), f.larg, f.alt)} re f`,
   poligono: f => `${preencher(f.cor)} ${f.pontos.map(([x, y], i) => `${pts(x, inverter(y))} ${i ? 'l' : 'm'}`).join(' ')} h f`,
   circulo: f => `${preencher(f.cor)} ${f.traco} w ${curvasDoCirculo(f.x, inverter(f.y), f.raio)} B`,
-  linha: f => `${f.traco} w ${pts(f.x1, inverter(f.y1))} m ${pts(f.x2, inverter(f.y2))} l S`,
-  imagem: f => `q ${pts(f.larg)} 0 0 ${pts(f.alt)} ${pts(f.x, inverter(f.y + f.alt))} cm /I Do Q`
+  linha: f => `${f.traco} w ${pts(f.x1, inverter(f.y1))} m ${pts(f.x2, inverter(f.y2))} l S`
 };
 const paraPDF = formas => formas.map(f => PDF[f.forma](f)).join('\n');
 
@@ -60,10 +59,9 @@ class EscritorPDF {
 }
 
 export function montarPDF(cartelas, regras, visual) {
-  const CATALOGO = 1, PAGINAS = 2, FONTE = 3, MODELO = 4, IMAGEM = 5;     // números dos objetos
-  const modelo = desenharModelo(regras, visual), foto = modelo.find(f => f.forma === 'imagem')?.dados;
-  const primeira = foto ? IMAGEM + 1 : IMAGEM;
-  const objPagina = folha => primeira + 2 * folha, objConteudo = folha => objPagina(folha) + 1;
+  const CATALOGO = 1, PAGINAS = 2, FONTE = 3, MODELO = 4, PRIMEIRA_PAGINA = 5;     // números dos objetos
+  const modelo = desenharModelo(regras, visual);
+  const objPagina = folha => PRIMEIRA_PAGINA + 2 * folha, objConteudo = folha => objPagina(folha) + 1;
   const recursoFonte = `/Font<</F ${FONTE} 0 R>>`;
   const folhas = intervalo(0, totalDeFolhas(cartelas) - 1);
   const corte = `q .5 w .55 G [4 4] 0 d ${pts(QUADRO.larg, 0)} m ${pts(QUADRO.larg, A4.alt)} l S ${pts(0, QUADRO.alt)} m ${pts(A4.larg, QUADRO.alt)} l S Q\n`;
@@ -74,9 +72,7 @@ export function montarPDF(cartelas, regras, visual) {
   pdf.objeto(FONTE, '<</Type/Font/Subtype/Type1/BaseFont/Helvetica-Bold/Encoding/WinAnsiEncoding>>');
   // O modelo é gravado uma vez e reaproveitado em todas as cartelas, o que mantém o arquivo leve.
   pdf.fluxo(MODELO, '2 J\n' + paraPDF(modelo),
-    `/Type/XObject/Subtype/Form/BBox[0 0 ${pts(QUADRO.larg, QUADRO.alt)}]/Resources<<${recursoFonte}${foto ? `/XObject<</I ${IMAGEM} 0 R>>` : ''}>>`);
-  if (foto) pdf.fluxo(IMAGEM, atob(foto.url.split(',')[1]),
-    `/Type/XObject/Subtype/Image/Width ${foto.largura}/Height ${foto.altura}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode`);
+    `/Type/XObject/Subtype/Form/BBox[0 0 ${pts(QUADRO.larg, QUADRO.alt)}]/Resources<<${recursoFonte}>>`);
 
   for (const p of folhas) {
     const quadros = cartelasDaFolha(cartelas, p).map(({cartela, numero, x, y}) =>

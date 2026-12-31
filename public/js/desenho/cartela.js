@@ -1,6 +1,6 @@
 /*
   Descreve a cartela como lista de formas. Mudou aqui, muda na prévia e no PDF.
-  visual = {titulo, rodape, cor, icone, imagem}
+  visual = {titulo, rodape, cor, icone}
 */
 import {BRANCO, CASA, CENTRO, FOLHA, LADO, LETRAS, POR_FOLHA, PRETO, QUADRO, TABELA, TRACO} from '../configuracao.js';
 import {canaisRGB, intervalo} from '../utilitarios.js';
@@ -29,13 +29,13 @@ function desenharGrade() {
 }
 
 /** Parte igual em todas as cartelas: título, cabeçalho, grade, casa do meio e rodapé. */
-export function desenharModelo({meioLivre}, {titulo, rodape, cor, icone, imagem}) {
+export function desenharModelo({meioLivre}, {titulo, rodape, cor, icone}) {
   const meio = QUADRO.larg / 2, corLetra = corDeContraste(cor), formas = [];
   if (titulo) formas.push(texto(titulo, meio, 52, ajustarTamanho(titulo, 20)));
   formas.push(retangulo(TABELA.x, TABELA.y, TABELA.larg, CASA, cor));
   formas.push(...LETRAS.map((l, i) => texto(l, centroColuna(i), TABELA.y + 37, 33, corLetra)));
   formas.push(...desenharGrade());
-  if (meioLivre) formas.push(...ICONES[icone](centroColuna(CENTRO), topoLinha(CENTRO) + CASA / 2, imagem));
+  if (meioLivre) formas.push(...ICONES[icone](centroColuna(CENTRO), topoLinha(CENTRO) + CASA / 2));
   if (rodape) formas.push(texto(rodape, meio, TABELA.y + TABELA.alt + 34, ajustarTamanho(rodape, 10.5)));
   return formas;
 }

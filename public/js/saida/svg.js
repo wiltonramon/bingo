@@ -10,8 +10,7 @@ const SVG = {
   retangulo: f => `<rect x="${f.x}" y="${f.y}" width="${f.larg}" height="${f.alt}" fill="${f.cor}"/>`,
   poligono: f => `<polygon points="${f.pontos.join(' ')}" fill="${f.cor}"/>`,
   circulo: f => `<circle cx="${f.x}" cy="${f.y}" r="${f.raio}" fill="${f.cor}" stroke="${PRETO}" stroke-width="${f.traco}"/>`,
-  linha: f => `<line x1="${f.x1}" y1="${f.y1}" x2="${f.x2}" y2="${f.y2}" stroke="${PRETO}" stroke-width="${f.traco}" stroke-linecap="square"/>`,
-  imagem: f => `<image x="${f.x}" y="${f.y}" width="${f.larg}" height="${f.alt}" href="${f.dados.url}"/>`
+  linha: f => `<line x1="${f.x1}" y1="${f.y1}" x2="${f.x2}" y2="${f.y2}" stroke="${PRETO}" stroke-width="${f.traco}" stroke-linecap="square"/>`
 };
 const paraSVG = formas => formas.map(f => SVG[f.forma](f)).join('');
 

@@ -6,17 +6,10 @@
 import {BRANCO, LADO_IMAGEM, PRETO} from '../configuracao.js';
 import {intervalo} from '../utilitarios.js';
 import {barra, caixa, elipse, espelhar, estrela, girar, mover, pontoNoCirculo, simetrico, suavizar} from './contornos.js';
-import {circulo, imagem, linha, poligono, texto} from './formas.js';
+import {circulo, linha, poligono, texto} from './formas.js';
 
 /** Monta um desenho a partir de contornos: [[contorno, cor], ...]; a cor padrão é preto. */
 const montar = (x, y, partes) => partes.map(([contorno, cor]) => poligono(mover(contorno, x, y), cor));
-
-/** Encaixa a imagem escolhida na casa, sem deformar. */
-function imagemNaCasa(x, y, dados) {
-  const escala = LADO_IMAGEM / Math.max(dados.largura, dados.altura);
-  const larg = dados.largura * escala, alt = dados.altura * escala;
-  return imagem(x - larg / 2, y - alt / 2, larg, alt, dados);
-}
 
 export const ICONES = {
   indio(x, y) {
@@ -101,7 +94,6 @@ export const ICONES = {
       ...[45, 135, 225, 315].flatMap(g => [[girar(folha, g)], [girar(nervura, g), BRANCO]])
     ]);
   },
-  imagem: (x, y, dados) => dados ? [imagemNaCasa(x, y, dados)] : [],
   roleta(x, y) {
     const eixo = y - 1;
     return [
