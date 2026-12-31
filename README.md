@@ -16,6 +16,7 @@ Tudo roda no navegador: nenhuma biblioteca e nenhum envio de dados.
 ```
 public/                  o que é publicado
   index.html
+  indigena-cocar.svg     desenho do índio usado na prévia
   _headers               cabeçalhos de segurança (Cloudflare)
   css/
     base.css             cores, fontes e divisão da página
@@ -35,9 +36,12 @@ public/                  o que é publicado
     saida/
       svg.js             prévia
       pdf.js             arquivo PDF
+      indio.js           traçado do índio para o PDF (gerado)
     tela/
       campos.js          leitura e validação do formulário
       resumos.js         textos de apoio
+ferramentas/
+  gerar-indio.js         converte o SVG do índio para o PDF
 testes/                  testes automáticos
 wrangler.jsonc           configuração do Cloudflare Workers
 ```
@@ -55,6 +59,8 @@ npm test        # roda os testes (Node.js 22 ou mais novo)
 
 1. Acrescente uma função em `ICONES`, no arquivo `public/js/desenho/icones.js`.
 2. Acrescente a opção com o mesmo nome na lista `icone` do `public/index.html`.
+
+Para trocar o desenho do índio, substitua `public/indigena-cocar.svg` e rode `npm run gerar-indio`.
 
 ## Publicação
 

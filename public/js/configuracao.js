@@ -16,7 +16,7 @@ export const CASA = 50;                            // lado de cada casa da tabel
 export const TABELA = {x: (QUADRO.larg - LADO * CASA) / 2, y: 66, larg: LADO * CASA, alt: (LADO + 1) * CASA};
 export const TRACO = {fino: .8, grosso: 1.8};
 
-/** Lado máximo da imagem escolhida, dentro da casa do meio. */
-export const LADO_IMAGEM = 44;
+/** Lado do desenho do índio, que é quadrado e já tem margem própria; a casa mede 50. */
+export const LADO_IMAGEM = 49;
 
 export const PRETO = '#000000', BRANCO = '#ffffff';

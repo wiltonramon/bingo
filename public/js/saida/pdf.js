@@ -2,7 +2,7 @@
   PDF: transforma as formas em um arquivo PDF 1.4, sem biblioteca.
   No PDF o y cresce para cima; por isso as formas usam QUADRO.alt - y.
 */
-import {INDIO_PDF} from './indio.js';
+import {INDIO_LADO, INDIO_PDF} from './indio.js';
 import {A4, QUADRO} from '../configuracao.js';
 import {cartelasDaFolha, desenharModelo, desenharNumeros, totalDeFolhas} from '../desenho/cartela.js';
 import {larguraTexto} from '../desenho/fonte.js';
@@ -20,8 +20,8 @@ function curvasDoCirculo(x, y, r) {         // 4 curvas de Bézier
 }
 const PDF = {
   indio: f => {
-    const escala = f.escala.toFixed(8);
-    return `q ${escala} 0 0 ${escala} ${pts(f.x, inverter(f.y + 1780 * f.escala))} cm 0 0 1360 1780 re W n ${INDIO_PDF} Q`;
+    const escala = (f.lado / INDIO_LADO).toFixed(8);
+    return `q ${escala} 0 0 ${escala} ${pts(f.x, inverter(f.y + f.lado))} cm\n${INDIO_PDF}\nQ`;
   },
   texto: f => `BT ${preencher(f.cor)} /F ${pts(f.tam)} Tf ${pts(f.x - larguraTexto(f.t, f.tam) / 2, inverter(f.y))} Td (${escaparPDF(f.t)}) Tj ET`,
   retangulo: f => `${preencher(f.cor)} ${pts(f.x, inverter(f.y + f.alt), f.larg, f.alt)} re f`,

@@ -12,10 +12,7 @@ import {circulo, linha, poligono, texto} from './formas.js';
 const montar = (x, y, partes) => partes.map(([contorno, cor]) => poligono(mover(contorno, x, y), cor));
 
 export const ICONES = {
-  indio(x, y) {
-    const escala = LADO_IMAGEM / 1780;
-    return [{forma: 'indio', x: x - 680 * escala, y: y - LADO_IMAGEM / 2, escala}];
-  },
+  indio: (x, y) => [{forma: 'indio', x: x - LADO_IMAGEM / 2, y: y - LADO_IMAGEM / 2, lado: LADO_IMAGEM}],
   vazio: () => [],
   livre: (x, y) => [texto('LIVRE', x, y + 5, 14)],
   estrela: (x, y) => montar(x, y, [[estrela(0, 1.5, 19)]]),

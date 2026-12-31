@@ -2,7 +2,9 @@ import {montarPrevia} from '../public/js/saida/svg.js';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {test} from 'node:test';
+import {gerar} from '../ferramentas/gerar-indio.js';
 import {ICONES} from '../public/js/desenho/icones.js';
+import {INDIO_PDF} from '../public/js/saida/indio.js';
 import {montarPDF} from '../public/js/saida/pdf.js';
 import {gerarLote} from '../public/js/sorteio.js';
 
@@ -41,9 +43,14 @@ test('o índio é o padrão e aparece em vetor apenas com a casa livre', async (
     const regras = {...REGRAS, meioLivre};
     const {cartelas} = gerarLote(regras);
     const previa = montarPrevia(cartelas, 0, regras, visual);
-    assert.equal(previa.split('desenho_indio_vetorial.svg').length - 1, meioLivre ? 4 : 0);
+    assert.equal(previa.split('indigena-cocar.svg').length - 1, meioLivre ? 4 : 0);
     const pdf = await montarPDF(cartelas, regras, visual).text();
-    assert.equal(pdf.includes('1360 1780 re W n'), meioLivre);
+    assert.equal(pdf.includes(INDIO_PDF), meioLivre);
     assert.doesNotMatch(pdf, /Subtype\/Image/);
   }
+});
+
+test('o traçado do índio no PDF corresponde ao SVG da prévia', () => {
+  const atual = readFileSync(new URL('../public/js/saida/indio.js', import.meta.url), 'utf8').replaceAll('\r\n', '\n');
+  assert.equal(atual, gerar(), 'Rode "npm run gerar-indio".');
 });

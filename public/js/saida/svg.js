@@ -5,7 +5,7 @@ import {cartelasDaFolha, desenharModelo, desenharNumeros} from '../desenho/carte
 
 const escaparXML = t => t.replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`);
 const SVG = {
-  indio: f => `<image x="${f.x}" y="${f.y}" width="${1360 * f.escala}" height="${1780 * f.escala}" href="desenho_indio_vetorial.svg"/>`,
+  indio: f => `<image x="${f.x}" y="${f.y}" width="${f.lado}" height="${f.lado}" href="indigena-cocar.svg"/>`,
   texto: f => `<text x="${f.x}" y="${f.y}" font-size="${f.tam}" fill="${f.cor}" text-anchor="middle">${escaparXML(f.t)}</text>`,
   retangulo: f => `<rect x="${f.x}" y="${f.y}" width="${f.larg}" height="${f.alt}" fill="${f.cor}"/>`,
   poligono: f => `<polygon points="${f.pontos.join(' ')}" fill="${f.cor}"/>`,
