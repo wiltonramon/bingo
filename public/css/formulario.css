@@ -1,0 +1,173 @@
+/* Campos */
+form {
+  background: #fff;
+  padding: 32px clamp(18px,3vw,36px);
+  display: grid;
+  gap: 22px;
+  align-content: start;
+}
+
+label,
+legend {
+  font-weight: 650;
+  display: block;
+  padding: 0;
+  margin-bottom: 6px;
+}
+
+fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+
+input,
+select {
+  border: 1.5px solid var(--borda);
+  border-radius: 8px;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+}
+
+input[type=number],
+input[type=text],
+select {
+  width: 100%;
+  height: 48px;
+  padding: 0 14px;
+}
+
+select {
+  padding: 0 10px;
+}
+
+.opt+label:not(.opt) {
+  margin-top: 8px;
+}
+
+input[type=number] {
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.presets {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+/* Botões */
+button {
+  font: inherit;
+  font-weight: 650;
+  min-height: 44px;
+  border-radius: 8px;
+  border: 1.5px solid var(--ink);
+  background: #fff;
+  color: var(--ink);
+  padding: 0 16px;
+  cursor: pointer;
+}
+
+button:hover:not(:disabled) {
+  background: #fff2cc;
+}
+
+button:disabled,
+select:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+}
+
+.presets button {
+  flex: 1;
+}
+
+/* Opções de marcar */
+.opt {
+  display: flex;
+  gap: 10px;
+  font-weight: 400;
+  padding: 8px 0;
+  margin: 0;
+  cursor: pointer;
+}
+
+.opt input {
+  width: 20px;
+  height: 20px;
+  margin: 2px 0 0;
+  flex: none;
+  accent-color: var(--red);
+}
+
+.opt small {
+  margin: 0;
+}
+
+.cor {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.cor label {
+  margin: 0;
+}
+
+.cor input {
+  width: 60px;
+  height: 44px;
+  padding: 3px;
+}
+
+#baixar {
+  background: var(--sun);
+  min-height: 56px;
+  font-size: 19px;
+  font-weight: 800;
+  width: 100%;
+}
+
+#baixar:hover:not(:disabled) {
+  background: #ffda70;
+}
+
+.dois {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+#msg {
+  margin: 0;
+  font-weight: 600;
+}
+
+#msg.erro {
+  color: #a30d20;
+}
+
+/* Imagem da casa do meio */
+#campoImagem {
+  margin-top: 12px;
+}
+
+#arquivoImagem {
+  width: 100%;
+  padding: 8px;
+}
+
+#arquivoImagem::file-selector-button {
+  font: inherit;
+  font-weight: 650;
+  min-height: 36px;
+  margin-right: 12px;
+  border: 1.5px solid var(--ink);
+  border-radius: 6px;
+  background: #fff;
+  color: var(--ink);
+  cursor: pointer;
+}

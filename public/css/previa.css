@@ -1,0 +1,55 @@
+/* Prévia */
+section {
+  padding: 24px clamp(16px,3vw,40px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: #fff;
+  font-weight: 650;
+}
+
+nav button {
+  border-color: transparent;
+}
+
+#folha {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+#folha svg {
+  height: 100%;
+  max-width: 100%;
+  background: #fff;
+  box-shadow: 0 10px 0 #7f0d1c;
+}
+
+/* Celular */
+@media (max-width: 800px) {
+  main {
+    grid-template-columns: minmax(0,1fr);
+  }
+
+  section {
+    position: static;
+    height: auto;
+  }
+
+  #folha svg {
+    height: auto;
+    width: 100%;
+  }
+}

@@ -1,0 +1,9 @@
+{
+  // Site estático: o Cloudflare publica o conteúdo da pasta "public".
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "bingo",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./public"
+  }
+}

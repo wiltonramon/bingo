@@ -1,0 +1,12 @@
+{
+  "name": "bingo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Gerador de cartelas de bingo em PDF",
+  "type": "module",
+  "scripts": {
+    "dev": "npx wrangler dev",
+    "deploy": "npx wrangler deploy",
+    "test": "node --test"
+  }
+}

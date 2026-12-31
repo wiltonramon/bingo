@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gerador de cartelas de bingo</title>
+<meta name="description" content="Gerador de cartelas de bingo em PDF. A pessoa define o total de números do bingo e a quantidade de cartelas, confere a prévia e baixa folhas A4 com quatro cartelas cada, prontas para imprimir e cortar.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/formulario.css">
+<link rel="stylesheet" href="css/previa.css">
+<script type="module" src="js/principal.js"></script>
+</head>
+<body>
+<main>
+<form id="f" autocomplete="off">
+  <h1>Cartelas de bingo</h1>
+  <div>
+    <label for="total">Total de números do bingo</label>
+    <input id="total" type="number" step="1" value="75">
+    <div class="presets"><button type="button" data-total="75">75</button><button type="button" data-total="90">90</button><button type="button" data-total="99">99</button></div>
+    <small>O sorteio vai de 1 até este número (<span id="limiteTotal"></span>).</small>
+  </div>
+  <div>
+    <label for="qtd">Quantidade de cartelas</label>
+    <input id="qtd" type="number" step="1" value="40">
+    <small id="folhas"></small>
+  </div>
+  <fieldset>
+    <legend>Distribuição dos números</legend>
+    <label class="opt"><input type="radio" name="modo" id="faixa" checked><span>Por faixa em cada coluna<small id="faixas"></small></span></label>
+    <label class="opt"><input type="radio" name="modo" id="livre"><span>Livre<small>Qualquer número pode cair em qualquer coluna.</small></span></label>
+    <label class="opt"><input type="checkbox" id="equil" checked><span>Equilibrar a frequência dos números<small>Todos aparecem quase a mesma quantidade de vezes no conjunto.</small></span></label>
+    <small id="freq"></small>
+  </fieldset>
+  <fieldset>
+    <legend>Casa do meio</legend>
+    <label class="opt"><input type="checkbox" id="meio" checked><span>Remover o número do meio<small>A cartela fica com 24 números e a casa central livre.</small></span></label>
+    <label for="icone">Desenho no lugar do número</label>
+    <select id="icone">
+      <option value="roleta">Roleta</option>
+      <option value="ferradura">Ferradura</option>
+      <option value="estrela">Estrela</option>
+      <option value="livre">Palavra LIVRE</option>
+      <option value="imagem">Minha imagem</option>
+      <option value="vazio">Vazio</option>
+    </select>
+    <div id="campoImagem" hidden>
+      <label for="arquivoImagem">Arquivo da imagem</label>
+      <input id="arquivoImagem" type="file" accept=".svg,image/svg+xml,image/png,image/jpeg,image/webp">
+      <small id="estadoImagem" role="status"></small>
+    </div>
+  </fieldset>
+  <div>
+    <label for="titulo">Título da cartela (opcional)</label>
+    <input id="titulo" type="text" maxlength="60" placeholder="Ex.: Bingo Beneficente">
+  </div>
+  <div>
+    <label for="rodape">Rodapé (opcional)</label>
+    <input id="rodape" type="text" maxlength="90" placeholder="Ex.: data, local ou prêmio">
+  </div>
+  <div class="cor"><input id="cor" type="color" value="#b5172b"><label for="cor">Cor do cabeçalho</label></div>
+  <div>
+    <p id="msg" role="status"></p>
+    <button id="baixar" type="submit">Baixar PDF</button>
+    <div class="dois"><button type="button" id="abrir">Abrir e imprimir</button><button type="button" id="novo">Sortear de novo</button></div>
+    <small>Na impressão, use papel A4 e escala 100% (tamanho real).</small>
+  </div>
+</form>
+<section aria-label="Prévia da folha">
+  <nav><button type="button" id="ant" aria-label="Folha anterior">‹</button><span id="pag"></span><button type="button" id="prox" aria-label="Próxima folha">›</button></nav>
+  <div id="folha"></div>
+</section>
+</main>
+</body>
+</html>
