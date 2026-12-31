@@ -29,6 +29,7 @@ public/                  o que é publicado
     desenho/
       formas.js          formas básicas (texto, linha, círculo...)
       fonte.js           medidas da fonte do PDF
+      contornos.js       curvas e contornos usados nos desenhos
       icones.js          desenhos da casa do meio
       cartela.js         montagem da cartela
     saida/

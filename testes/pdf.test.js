@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
 import {test} from 'node:test';
 import {ICONES} from '../public/js/desenho/icones.js';
 import {montarPDF} from '../public/js/saida/pdf.js';
@@ -19,3 +20,14 @@ for (const icone of Object.keys(ICONES)) {
     assert.match(s, /\/Count 2\//);
   });
 }
+
+test('a lista do formulário tem exatamente os desenhos disponíveis', () => {
+  const html = readFileSync(new URL('../public/index.html', import.meta.url), 'utf8');
+  const opcoes = [...html.match(/<select id="icone">[^]*?<\/select>/)[0].matchAll(/value="(\w+)"/g)].map(m => m[1]);
+  assert.deepEqual(opcoes.sort(), Object.keys(ICONES).sort());
+});
+
+test('os desenhos prontos cabem na casa do meio', () => {
+  for (const [nome, desenhar] of Object.entries(ICONES)) for (const f of desenhar(0, 0, imagem))
+    for (const [x, y] of f.pontos ?? []) assert.ok(Math.abs(x) <= 24 && Math.abs(y) <= 24, `${nome}: ${x}, ${y}`);
+});
