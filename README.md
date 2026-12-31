@@ -8,7 +8,7 @@ Tudo roda no navegador: nenhuma biblioteca e nenhum envio de dados.
 - Total de números de 25 a 999 e até 10.000 cartelas por vez, sem repetição.
 - Colunas em ordem crescente, por faixa (B 1–15, I 16–30...) ou livres.
 - Equilíbrio da frequência dos números no conjunto.
-- Casa do meio livre, com desenho pronto ou uma imagem sua (SVG, PNG, JPG ou WebP).
+- Casa do meio livre, com o desenho do índio por padrão, outro desenho pronto ou uma imagem sua (SVG, PNG, JPG ou WebP).
 - Título, rodapé e cor do cabeçalho.
 
 ## Estrutura

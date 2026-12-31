@@ -19,6 +19,10 @@ function imagemNaCasa(x, y, dados) {
 }
 
 export const ICONES = {
+  indio(x, y) {
+    const escala = LADO_IMAGEM / 1780;
+    return [{forma: 'indio', x: x - 680 * escala, y: y - LADO_IMAGEM / 2, escala}];
+  },
   vazio: () => [],
   livre: (x, y) => [texto('LIVRE', x, y + 5, 14)],
   estrela: (x, y) => montar(x, y, [[estrela(0, 1.5, 19)]]),

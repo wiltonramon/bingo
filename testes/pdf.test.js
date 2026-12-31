@@ -1,3 +1,4 @@
+import {montarPrevia} from '../public/js/saida/svg.js';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {test} from 'node:test';
@@ -30,4 +31,19 @@ test('a lista do formulário tem exatamente os desenhos disponíveis', () => {
 test('os desenhos prontos cabem na casa do meio', () => {
   for (const [nome, desenhar] of Object.entries(ICONES)) for (const f of desenhar(0, 0, imagem))
     for (const [x, y] of f.pontos ?? []) assert.ok(Math.abs(x) <= 24 && Math.abs(y) <= 24, `${nome}: ${x}, ${y}`);
+});
+
+test('o índio é o padrão e aparece em vetor apenas com a casa livre', async () => {
+  const html = readFileSync(new URL('../public/index.html', import.meta.url), 'utf8');
+  assert.match(html, /<option value="indio" selected>/);
+  const visual = {titulo: '', rodape: '', cor: '#000000', icone: 'indio', imagem};
+  for (const meioLivre of [true, false]) {
+    const regras = {...REGRAS, meioLivre};
+    const {cartelas} = gerarLote(regras);
+    const previa = montarPrevia(cartelas, 0, regras, visual);
+    assert.equal(previa.split('desenho_indio_vetorial.svg').length - 1, meioLivre ? 4 : 0);
+    const pdf = await montarPDF(cartelas, regras, visual).text();
+    assert.equal(pdf.includes('1360 1780 re W n'), meioLivre);
+    assert.doesNotMatch(pdf, /Subtype\/Image/);
+  }
 });
