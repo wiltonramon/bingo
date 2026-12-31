@@ -141,6 +141,10 @@ select:disabled {
   margin-top: 8px;
 }
 
+#aviso-uso {
+  margin: 0 0 12px;
+}
+
 #msg {
   margin: 0;
   font-weight: 600;

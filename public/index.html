@@ -61,9 +61,10 @@
   </div>
   <div class="cor"><input id="cor" type="color" value="#b5172b"><label for="cor">Cor do cabeçalho</label></div>
   <div>
+    <small id="aviso-uso">É terminantemente proibido utilizar as cartelas de bingo para fins comerciais.</small>
     <p id="msg" role="status"></p>
-    <button id="baixar" type="submit">Baixar PDF</button>
-    <div class="dois"><button type="button" id="abrir">Abrir e imprimir</button><button type="button" id="novo">Sortear de novo</button></div>
+    <button id="baixar" aria-describedby="aviso-uso" type="submit">Baixar PDF</button>
+    <div class="dois"><button type="button" id="abrir" aria-describedby="aviso-uso">Abrir e imprimir</button><button type="button" id="novo">Sortear de novo</button></div>
     <small>Na impressão, use papel A4 e escala 100% (tamanho real).</small>
   </div>
 </form>
