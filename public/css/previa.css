@@ -14,7 +14,7 @@ nav {
   display: flex;
   align-items: center;
   gap: 14px;
-  color: #fff;
+  color: var(--ink);
   font-weight: 650;
 }
 
@@ -34,7 +34,7 @@ nav button {
   height: 100%;
   max-width: 100%;
   background: #fff;
-  box-shadow: 0 10px 0 #7f0d1c;
+  box-shadow: 0 10px 0 var(--sombra);
 }
 
 /* Celular */

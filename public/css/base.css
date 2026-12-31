@@ -2,6 +2,8 @@
 :root {
   color-scheme: light;
   --red: #b5172b;
+  --fundo: #f5e1de;
+  --sombra: #dfbfbb;
   --ink: #241316;
   --sun: #ffc933;
   --borda: #8d7579;
@@ -14,7 +16,7 @@
 
 body {
   margin: 0;
-  background: var(--red);
+  background: var(--fundo);
   color: var(--ink);
   font: 16px/1.5 "Segoe UI",system-ui,Roboto,Arial,sans-serif;
 }
